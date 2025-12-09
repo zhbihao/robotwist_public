@@ -1,0 +1,25 @@
+name: robotwist
+channels:
+  - conda-forge
+  - robostack-staging
+  - robostack-humble
+  - robostack-experimental
+  - robostack
+  - defaults
+  - https://repo.anaconda.com/pkgs/main
+  - https://repo.anaconda.com/pkgs/r
+dependencies:
+  - python=3.10
+  - torchaudio
+  - pytorch
+  - torchvision
+  - gymnasium
+  - stable-baselines3
+  - swig
+  - mujoco
+  - cmake
+  - mujoco-python
+  - eigen
+  - pybullet
+  - tensorboard
+prefix: /Users/fengyichang/miniconda3/envs/robotwist

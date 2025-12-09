@@ -1,0 +1,79 @@
+robot_state:
+  joint_state:
+    position: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    name: [panda1_joint1, panda1_joint2, panda1_joint3, panda1_joint4, panda1_joint5, panda1_joint6, panda1_joint7, panda1_finger_joint1, panda1_finger_joint2, panda2_joint1, panda2_joint2, panda2_joint3, panda2_joint4, panda2_joint5, panda2_joint6, panda2_joint7, panda2_finger_joint1, panda2_finger_joint2]
+  multi_dof_joint_state:
+    transforms:
+      [{rotation: [0,0,1,0], translation: [0.4,1.0,-0.18]},
+       {rotation: [0,0,1,0], translation: [0.4,0.4,-0.18]}]
+    twist: []
+    wrench: []
+    joint_names: [panda1_virtual_joint, panda2_virtual_joint]
+robot_model_name: panda
+fixed_frame_transforms:
+  - transform:
+      translation: [0, 0, 0]
+      rotation: [0, 0, 0, 1]
+    child_frame_id: world
+allowed_collision_matrix:
+  entry_values: []
+  entry_names: []
+world:
+  collision_objects:
+    - id: bottle_base
+      primitives:
+        - type: cylinder
+          dimensions: [0.12, 0.035]
+      primitive_poses:
+        - position: [-0.30,0.58,0.44] # [-0.0,-0.12,-0.06] # [0, -0.06, 0]
+          orientation: [0.5,0.5,-0.5,0.5]
+    - id: bottle_cap
+      primitives:
+        - type: cylinder
+          dimensions: [0.05, 0.037]
+      primitive_poses:
+        - position: [-0.300,0.525,0.475] # [-0.0,-0.175,-0.025] # [0.0, -0.150, 0.0]
+          orientation: [0.5,0.5,-0.5,0.5]
+
+    # Main desk surface
+    - id: desk_surface
+      primitives:
+        - type: box
+          dimensions: [ 1.90, 0.90, 0.05 ]
+      primitive_poses:
+        - position: [ 0.20, 0.70, -0.20 ]
+          orientation: [0,0,-0.707106781186548,0.707106781186548]
+
+    # Desk support legs
+    - id: desk_leg_1
+      primitives:
+        - type: box
+          dimensions: [ 0.10, 0.10, 0.80 ]
+      primitive_poses:
+        - position: [ -0.05, 0.05, -0.60 ]
+          orientation: [ 0, 0, 0, 1 ]
+
+    - id: desk_leg_2
+      primitives:
+        - type: box
+          dimensions: [ 0.10, 0.10, 0.80 ]
+      primitive_poses:
+        - position: [ -0.05, 1.35, -0.60 ]
+          orientation: [ 0, 0, 0, 1 ]
+
+    - id: desk_leg_3
+      primitives:
+        - type: box
+          dimensions: [ 0.10, 0.10, 0.80 ]
+      primitive_poses:
+        - position: [ 0.45, 0.05, -0.60 ]
+          orientation: [ 0, 0, 0, 1 ]
+
+    - id: desk_leg_4
+      primitives:
+        - type: box
+          dimensions: [ 0.10, 0.10, 0.80 ]
+      primitive_poses:
+        - position: [ 0.45, 1.35, -0.60 ]
+          orientation: [ 0, 0, 0, 1 ]
+name: ""

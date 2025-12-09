@@ -1,0 +1,66 @@
+# Robotwist
+
+Dual-arm robotic manipulation for cap twisting using SAC with PyBullet simulation.
+
+## Installation
+
+Install dependencies using conda:
+
+```bash
+conda env create -f configs/environment.yml
+conda activate robotwist
+```
+
+## Training Configurations
+
+The project supports four training configurations:
+
+| Index | Configuration | Description |
+|-------|--------------|-------------|
+| 0 | **Vanilla** | Train from scratch, no frame stacking |
+| 1 | **BC** | Behavior cloning pretrained, no frame stacking |
+| 2 | **FS4** | Train from scratch with 4-frame stacking |
+| 3 | **BC+FS4** | Behavior cloning pretrained with 4-frame stacking |
+
+## Usage
+
+### Training Models
+
+Train a model with a specific configuration:
+
+```bash
+python -m training.train_stable [index]
+```
+
+**Examples:**
+```bash
+# Train vanilla policy from scratch
+python -m training.train_stable 0
+
+# Train BC+FS4 policy
+python -m training.train_stable 3
+```
+
+### Pretraining (Required for BC configurations)
+
+Before training BC or BC+FS4 policies, run the pretraining script:
+
+```bash
+python -m training.pretrain_stable [index]
+```
+
+### Running Trained Policies
+
+Visualize trained policies with GUI:
+
+```bash
+python -m scripts.rollout_stable [index]
+```
+
+**Examples:**
+```bash
+# Run BC+FS4 policy
+python -m scripts.rollout_stable 3
+
+# Run vanilla policy
+python -m scripts.rollout_stable 0
